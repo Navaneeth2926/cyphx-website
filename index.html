@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYPHX — Student Drone &amp; Air Mouse Team</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 1. Navbar -->
+  <header id="Navbar" class="navbar" data-component="Navbar">
+    <div class="container navbar-inner">
+      <a href="#HeroSection" class="nav-logo" aria-label="CYPHX Home">
+        <span class="nav-logo-mark" aria-hidden="true"></span>
+        <span id="nav-brand-text">CYPHX</span>
+      </a>
+
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="nav-links" class="nav-links" aria-label="Primary navigation">
+        <a href="#AboutSection">About</a>
+        <a href="#DroneComponents">Drone</a>
+        <a href="#AirMouseViewer">Air Mouse</a>
+        <a href="#ProgressLog">Progress</a>
+        <a href="#TeamSection">Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HeroSection -->
+    <section id="HeroSection" class="hero-section" data-component="HeroSection">
+      <div id="hero-bg-layer" class="hero-bg-layer" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <span class="badge hero-badge">STUDENT HARDWARE TEAM · 11 MEMBERS</span>
+        <h1 class="hero-title">
+          WE BUILD THINGS THAT <span class="hero-accent">FLY</span>.
+        </h1>
+        <p id="hero-college" class="hero-college">[Your College Name]</p>
+        <p id="hero-tagline" class="hero-tagline">
+          11 engineering students building a custom drone and a handheld air mouse from scratch.
+        </p>
+        <div class="hero-actions">
+          <a href="#DroneComponents" class="btn btn-primary">Explore the Drone</a>
+          <a href="#AirMouseViewer" class="btn btn-outline">Inspect 3D Air Mouse</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. AboutSection -->
+    <section id="AboutSection" class="section" data-component="AboutSection">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">01 / WHO WE ARE</span>
+          <h2 class="section-title">ABOUT CYPHX</h2>
+        </div>
+        <div class="about-grid">
+          <article class="card about-card">
+            <h3 class="card-heading">THE TEAM</h3>
+            <p id="about-who" class="body-copy"></p>
+          </article>
+          <article class="card about-card about-card-mission">
+            <h3 class="card-heading">OUR MISSION</h3>
+            <p id="about-mission" class="body-copy"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DroneComponents -->
+    <section id="DroneComponents" class="section" data-component="DroneComponents">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">02 / HARDWARE STACK</span>
+          <h2 class="section-title">DRONE COMPONENTS</h2>
+          <p class="section-subtitle">
+            Every part that goes into our custom quadcopter, from the carbon chassis to the GPS lock.
+          </p>
+        </div>
+        <div id="drone-components-grid" class="drone-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. AirMouseViewer -->
+    <section id="AirMouseViewer" class="section" data-component="AirMouseViewer">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">03 / INTERACTIVE 3D MODEL</span>
+          <h2 class="section-title">THE AIR MOUSE</h2>
+        </div>
+        <div class="airmouse-layout">
+          <div class="airmouse-stage-card">
+            <div id="airmouse-canvas-wrap" class="airmouse-canvas-wrap">
+              <canvas id="airmouse-canvas" aria-label="Interactive 3D Air Mouse model"></canvas>
+            </div>
+            <div class="airmouse-hint">Drag with mouse or touch to rotate · Auto-spinning</div>
+          </div>
+
+          <div class="card airmouse-info-card">
+            <span class="badge">CUSTOM PERIPHERAL</span>
+            <h3 id="airmouse-title" class="card-heading airmouse-heading">How the Air Mouse Works</h3>
+            <p id="airmouse-description" class="body-copy"></p>
+            <ul id="airmouse-specs" class="airmouse-specs"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ProgressLog -->
+    <section id="ProgressLog" class="section" data-component="ProgressLog">
+      <div class="container">
+        <div class="section-header progress-header">
+          <div>
+            <span class="section-eyebrow">04 / BUILD NOTES</span>
+            <h2 class="section-title">PROGRESS LOG</h2>
+          </div>
+          <div id="progress-summary" class="progress-summary" aria-label="Build progress summary"></div>
+        </div>
+        <div class="progress-board">
+          <ol id="progress-list" class="progress-list"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TeamSection -->
+    <section id="TeamSection" class="section" data-component="TeamSection">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">05 / THE 11 BUILDERS</span>
+          <h2 class="section-title">MEET THE TEAM</h2>
+        </div>
+
+        <!-- LeaderCard -->
+        <div id="LeaderCard" class="card leader-card" data-component="LeaderCard"></div>
+
+        <!-- MemberGrid (10 MemberCards) -->
+        <div id="MemberGrid" class="member-grid" data-component="MemberGrid"></div>
+      </div>
+    </section>
+
+    <!-- Extra space: Team in Action / Work Photos -->
+    <section id="WorkPhotosSection" class="section work-photos-section" data-component="WorkPhotosSection">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">06 / BEHIND THE SCENES</span>
+          <h2 class="section-title">TEAM IN ACTION</h2>
+          <p class="section-subtitle">
+            Photos of the crew soldering, 3D-printing, debugging firmware, and running flight tests.
+          </p>
+        </div>
+        <div id="work-photos-grid" class="work-photos-grid"></div>
+      </div>
+    </section>
+
+    <!-- 8. GroupPhotoSection -->
+    <section id="GroupPhotoSection" class="section group-photo-section" data-component="GroupPhotoSection">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">07 / LAB CREW</span>
+          <h2 class="section-title">WHOLE TEAM</h2>
+        </div>
+        <div id="group-photo-card" class="card group-photo-card"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Footer -->
+  <footer id="Footer" class="footer" data-component="Footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-brand">CYPHX</span>
+        <span id="footer-note" class="footer-note"></span>
+      </div>
+      <div class="footer-right">
+        <a href="#HeroSection" class="footer-top-link">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
