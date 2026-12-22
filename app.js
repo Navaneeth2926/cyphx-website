@@ -698,26 +698,26 @@
       }
     });
 
-    var cx = 230;
-    var cy = 230;
-    var rOuterBezel = 220;
-    var rSliceOuter = 207;
-    var rSliceInner = 60;
-    var rTextMid = 128;
-    var rStationDot = 194;
+    var cx = 300;
+    var cy = 300;
+    var rOuterBezel = 286;
+    var rSliceOuter = 272;
+    var rSliceInner = 54;
+    var rTextMid = 162;
+    var rStationDot = 258;
     var stepDeg = 360 / total;
 
-    // 1. Sculpted metallic silver outer bezel ring
+    // 1. Soft translucent outer bezel blending into the #eef0f2 page edge
     wheelSvg.appendChild(svgEl("circle", {
       cx: cx, cy: cy, r: rOuterBezel,
       fill: "url(#wheelBezelGrad)",
-      stroke: "#d2d8e0",
+      stroke: "rgba(14, 17, 20, 0.08)",
       "stroke-width": 1.2,
       filter: "url(#wheelDropShadow)"
     }));
     wheelSvg.appendChild(svgEl("circle", {
       cx: cx, cy: cy, r: rSliceOuter + 1,
-      fill: "#dce2e8"
+      fill: "rgba(238, 240, 242, 0.65)"
     }));
 
     // 2. Rotating slice rotor group
@@ -761,15 +761,16 @@
         class: "wheel-slice-path",
         d: slicePath(startDeg, endDeg, rSliceInner, rSliceOuter),
         fill: pal.tint,
-        stroke: "#ffffff",
-        "stroke-width": 2
+        "fill-opacity": 0.58,
+        stroke: "rgba(238, 240, 242, 0.9)",
+        "stroke-width": 2.2
       });
       group.appendChild(path);
 
-      // Colored anodized outer rim arc segment framing each slice's discipline
-      var rRim = rSliceOuter + 3.5;
-      var a1 = ((startDeg + 0.9) * Math.PI) / 180;
-      var a2 = ((endDeg - 0.9) * Math.PI) / 180;
+      // Colored anodized outer rim arc segment blending smoothly along the semicircle edge
+      var rRim = rSliceOuter + 4;
+      var a1 = ((startDeg + 0.8) * Math.PI) / 180;
+      var a2 = ((endDeg - 0.8) * Math.PI) / 180;
       var rimArc = svgEl("path", {
         class: "wheel-slice-rim",
         d:
@@ -778,25 +779,25 @@
           (cx + Math.cos(a2) * rRim).toFixed(2) + " " + (cy + Math.sin(a2) * rRim).toFixed(2),
         stroke: pal.accent,
         "stroke-width": 4,
-        "stroke-opacity": 0.65,
+        "stroke-opacity": 0.48,
         "stroke-linecap": "round"
       });
       group.appendChild(rimArc);
 
-      // Discipline color station dot near outer rim
+      // Subtle discipline station dot near outer rim
       var dotRad = (baseDeg * Math.PI) / 180;
       var dot = svgEl("circle", {
         class: "wheel-slice-dot",
         cx: (cx + Math.cos(dotRad) * rStationDot).toFixed(2),
         cy: (cy + Math.sin(dotRad) * rStationDot).toFixed(2),
-        r: person.isLeader ? 3.9 : 3,
+        r: person.isLeader ? 4.4 : 3.2,
         fill: pal.accent
       });
       group.appendChild(dot);
 
-      // Member name placed cleanly inside the wedge
+      // Clear, legible names that stay inside each wedge even down to 360px phone width
       var displayName = String(person.name || "").toUpperCase();
-      var fontSize = displayName.length >= 17 ? 13.5 : (displayName.length >= 14 ? 14.5 : 15.5);
+      var fontSize = displayName.length >= 17 ? 19 : (displayName.length >= 14 ? 21 : 23);
       var labelGroup = svgEl("g", { class: "wheel-slice-label-wrap" });
       var label = svgEl("text", {
         class: "wheel-slice-label",
@@ -826,61 +827,29 @@
       };
     });
 
-    // 3. Subtle inner accent ring framing the center hub
+    // 3. Soft brushed inner hub curve peeking cleanly out of the left edge
     var hubOuterRing = svgEl("circle", {
       cx: cx, cy: cy, r: rSliceInner + 2,
-      fill: "none", stroke: "#dce2e8", "stroke-width": 1.5
+      fill: "none", stroke: "rgba(14, 17, 20, 0.08)", "stroke-width": 1.5
     });
     wheelSvg.appendChild(hubOuterRing);
 
-    // 4. Stationary center medallion hub
-    var hub = svgEl("g", { class: "wheel-hub" });
-    hub.appendChild(svgEl("circle", {
-      cx: cx, cy: cy, r: 54,
-      fill: "url(#wheelHubGrad)",
-      stroke: "#d3dae2",
-      "stroke-width": 1.5,
-      filter: "url(#hubDropShadow)"
-    }));
     var hubAccentRing = svgEl("circle", {
-      cx: cx, cy: cy, r: 47,
-      fill: "none", stroke: "#3f5f80", "stroke-opacity": 0.45, "stroke-width": 1.6
+      cx: cx, cy: cy, r: rSliceInner - 8,
+      fill: "url(#wheelHubGrad)",
+      stroke: "#3f5f80",
+      "stroke-opacity": 0.4,
+      "stroke-width": 2
     });
-    hub.appendChild(hubAccentRing);
+    wheelSvg.appendChild(hubAccentRing);
 
-    var hubEyebrow = svgEl("text", {
-      class: "wheel-hub-eyebrow",
-      x: cx, y: cy - 23,
-      "text-anchor": "middle", "dominant-baseline": "central"
-    });
-    hubEyebrow.textContent = data.teamName || "CYPHX";
-    hub.appendChild(hubEyebrow);
-
-    var hubIndex = svgEl("text", {
-      class: "wheel-hub-index",
-      x: cx, y: cy + 3,
-      "text-anchor": "middle", "dominant-baseline": "central"
-    });
-    hubIndex.textContent = "01";
-    hub.appendChild(hubIndex);
-
-    var hubTotal = svgEl("text", {
-      class: "wheel-hub-total",
-      x: cx, y: cy + 25,
-      "text-anchor": "middle", "dominant-baseline": "central"
-    });
-    hubTotal.textContent = "OF " + String(total).padStart(2, "0");
-    hub.appendChild(hubTotal);
-
-    wheelSvg.appendChild(hub);
-
-    // 5. Sleek active pointer chevron perched at 3 o'clock pointing right into the active slice
+    // 4. Sleek active pointer notch perched right on the 3 o'clock edge facing the photo panel
     var pointer = svgEl("g", { class: "wheel-pointer", "aria-hidden": "true" });
     var pointerPath = svgEl("path", {
-      d: "M 456 220 L 439 230 L 456 240 Q 453 230 456 220 Z",
+      d: "M 598 287 L 574 300 L 598 313 Q 593 300 598 287 Z",
       fill: "#0e1114",
-      stroke: "#ffffff",
-      "stroke-width": 1.5,
+      stroke: "#eef0f2",
+      "stroke-width": 2,
       "stroke-linejoin": "round"
     });
     pointer.appendChild(pointerPath);
@@ -908,18 +877,18 @@
       });
     }
 
-    // Wheel physics state
+    // Wheel physics state (vertical swipe up/down on the wheel only)
     var currentPos = 0;
     var targetPos = 0;
     var activeIndex = -1;
     var rafId = null;
     var isDragging = false;
-    var dragStartAngle = 0;
+    var dragStartY = 0;
     var dragStartPos = 0;
-    var dragMovedDeg = 0;
-    var lastDragAngle = 0;
+    var dragMovedPx = 0;
+    var lastMoveY = 0;
     var lastMoveTime = 0;
-    var dragVelocityDeg = 0;
+    var dragVelocity = 0;
     var wheelSnapTimer = null;
     var wheelAccum = 0;
 
@@ -956,38 +925,38 @@
       spotlightCard.innerHTML = "";
       var inner = createEl("div", animate ? "spotlight-inner is-entering" : "spotlight-inner");
 
-      var top = createEl("div", "spotlight-top");
-      top.appendChild(createMemberPhotoSlot(person, "spotlight-photo", person.isLeader, true));
+      // Middle column: large borderless faded portrait (or boxless large initials)
+      var portraitCol = createEl("div", "spotlight-portrait-col");
+      portraitCol.appendChild(createMemberPhotoSlot(person, "spotlight-photo", person.isLeader, true));
+      inner.appendChild(portraitCol);
 
-      var meta = createEl("div", "spotlight-meta");
-      var badges = createEl("div", "spotlight-badges");
-      badges.appendChild(
-        createEl("span", person.isLeader ? "badge" : "badge badge-member", person.badge)
-      );
-      badges.appendChild(
+      // Right column (left-aligned): 01 / 10, name, badge, ROLE, divider, WORK DONE
+      var detailsCol = createEl("div", "spotlight-details-col");
+      detailsCol.appendChild(
         createEl(
           "span",
           "spotlight-counter",
           String(idx + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0")
         )
       );
-      meta.appendChild(badges);
-      meta.appendChild(createEl("h3", "spotlight-name", person.name));
-      if (person.role) {
-        meta.appendChild(createEl("p", "spotlight-role", person.role));
+      detailsCol.appendChild(createEl("h3", "spotlight-name", person.name));
+      if (person.isLeader) {
+        detailsCol.appendChild(createEl("span", "badge spotlight-lead-badge", person.badge));
       }
-      top.appendChild(meta);
-      inner.appendChild(top);
+
+      var roleBlock = createEl("div", "spotlight-role-block");
+      if (person.role) {
+        roleBlock.appendChild(createEl("span", "work-label", "Role"));
+        roleBlock.appendChild(createEl("p", "spotlight-role", person.role));
+      }
+      detailsCol.appendChild(roleBlock);
 
       var work = createEl("div", "spotlight-work");
       work.appendChild(createEl("span", "work-label", "Work done"));
       work.appendChild(createEl("p", "body-copy", person.workDone));
-      inner.appendChild(work);
+      detailsCol.appendChild(work);
 
-      if (!person.photo && person.photoHint) {
-        inner.appendChild(createEl("p", "spotlight-photo-note", "Photo slot: " + person.photoHint));
-      }
-
+      inner.appendChild(detailsCol);
       spotlightCard.appendChild(inner);
     }
 
@@ -999,8 +968,6 @@
       var activePal = people[wrappedActive].palette;
       var indexLabel = String(wrappedActive + 1).padStart(2, "0");
 
-      hubIndex.textContent = indexLabel;
-      hubTotal.setAttribute("fill", activePal.accent);
       hubAccentRing.setAttribute("stroke", activePal.accent);
       pointerPath.setAttribute("fill", activePal.accent);
       if (dialIndexEl) {
@@ -1008,7 +975,7 @@
         dialIndexEl.style.color = activePal.accent;
       }
 
-      // Keep every name right-side up regardless of which side of the wheel it's on!
+      // Keep every visible name right-side up & fade slices smoothly behind the left edge
       sliceItems.forEach(function (item, idx) {
         var worldDeg = normalizeAngle180(item.baseDeg + rotorDeg);
         var flip = worldDeg > 90 || worldDeg <= -90;
@@ -1018,24 +985,30 @@
         }
         item.labelGroup.setAttribute("transform", labelTransform);
 
+        var edgeAbs = Math.abs(worldDeg);
+        var labelOpacity = edgeAbs <= 78 ? 1 : (edgeAbs >= 96 ? 0 : (96 - edgeAbs) / 18);
+        item.label.setAttribute("opacity", labelOpacity.toFixed(2));
+
         var isAct = idx === wrappedActive;
         item.group.classList.toggle("is-active", isAct);
         if (isAct) {
           item.path.setAttribute("fill", item.palette.grad);
-          item.path.setAttribute("stroke", "#ffffff");
+          item.path.setAttribute("fill-opacity", "1");
+          item.path.setAttribute("stroke", "#eef0f2");
           item.rimArc.setAttribute("stroke-opacity", "1");
-          item.rimArc.setAttribute("stroke-width", "5.5");
+          item.rimArc.setAttribute("stroke-width", "6");
           item.label.setAttribute("fill", "#ffffff");
           item.dot.setAttribute("fill", "#ffffff");
-          item.dot.setAttribute("r", "4");
+          item.dot.setAttribute("r", "4.8");
         } else {
           item.path.setAttribute("fill", item.palette.tint);
-          item.path.setAttribute("stroke", "#ffffff");
-          item.rimArc.setAttribute("stroke-opacity", "0.58");
+          item.path.setAttribute("fill-opacity", "0.62");
+          item.path.setAttribute("stroke", "rgba(238, 240, 242, 0.92)");
+          item.rimArc.setAttribute("stroke-opacity", "0.42");
           item.rimArc.setAttribute("stroke-width", "3.5");
           item.label.setAttribute("fill", item.palette.label);
           item.dot.setAttribute("fill", item.palette.accent);
-          item.dot.setAttribute("r", item.isLeader ? "3.8" : "2.8");
+          item.dot.setAttribute("r", item.isLeader ? "4.2" : "3");
         }
       });
 
@@ -1092,7 +1065,7 @@
     // Click any slice directly to spin it smoothly to the 3 o'clock active pointer
     sliceItems.forEach(function (item, idx) {
       item.group.addEventListener("click", function () {
-        if (dragMovedDeg > 5) {
+        if (dragMovedPx > 6) {
           return;
         }
         spinToIndex(idx);
@@ -1147,18 +1120,17 @@
         { passive: false }
       );
 
-      // True circular angular drag (spin like a real turntable!)
+      // Swipe up/down on the wheel itself (swiping outside scrolls the page normally)
       viewport.addEventListener("pointerdown", function (e) {
         if (e.button && e.button !== 0) {
           return;
         }
         isDragging = true;
-        var a = getPointerAngleDeg(e.clientX, e.clientY);
-        dragStartAngle = a;
-        lastDragAngle = a;
+        dragStartY = e.clientY;
+        lastMoveY = e.clientY;
         dragStartPos = currentPos;
-        dragMovedDeg = 0;
-        dragVelocityDeg = 0;
+        dragMovedPx = 0;
+        dragVelocity = 0;
         lastMoveTime = performance.now();
         window.clearTimeout(wheelSnapTimer);
       });
@@ -1167,17 +1139,16 @@
         if (!isDragging) {
           return;
         }
-        var a = getPointerAngleDeg(e.clientX, e.clientY);
-        var frameDelta = normalizeAngle180(a - lastDragAngle);
-        lastDragAngle = a;
+        var dy = e.clientY - dragStartY;
+        dragMovedPx = Math.max(dragMovedPx, Math.abs(dy));
 
         var now = performance.now();
         var dt = Math.max(8, now - lastMoveTime);
-        dragVelocityDeg = frameDelta / dt;
+        dragVelocity = (e.clientY - lastMoveY) / dt;
+        lastMoveY = e.clientY;
         lastMoveTime = now;
 
-        dragMovedDeg += Math.abs(frameDelta);
-        if (dragMovedDeg > 5) {
+        if (dragMovedPx > 6) {
           if (viewport.setPointerCapture) {
             try {
               viewport.setPointerCapture(e.pointerId);
@@ -1185,7 +1156,8 @@
               // Ignore unsupported pointer capture
             }
           }
-          currentPos -= frameDelta / stepDeg;
+          var stepPx = viewport.clientHeight < 380 ? 38 : 62;
+          currentPos = dragStartPos - dy / stepPx;
           targetPos = currentPos;
           updateWheelVisuals();
         }
@@ -1196,13 +1168,13 @@
           return;
         }
         isDragging = false;
-        if (dragMovedDeg > 5) {
-          var flickSteps = Math.max(-2.4, Math.min(2.4, (-dragVelocityDeg * 140) / stepDeg));
+        if (dragMovedPx > 6) {
+          var flickSteps = Math.max(-2.2, Math.min(2.2, -dragVelocity * 1.5));
           targetPos = Math.round(currentPos + flickSteps);
           ensureAnimating();
         }
         window.setTimeout(function () {
-          dragMovedDeg = 0;
+          dragMovedPx = 0;
         }, 40);
       }
 

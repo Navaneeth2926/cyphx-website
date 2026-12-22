@@ -319,7 +319,7 @@ window.CYPHX_DATA = {
       name: "Niz Maria Roy",
       initials: "NR",
       role: "Offline networking and QoS",
-      photo: "", // "team-photos/niz-maria-roy.jpg"
+      photo: "team-photos/niz-maria-roy.jpg",
       photoHint: "team-photos/niz-maria-roy.jpg",
       workDone:
         "Configured the dedicated offline Wi-Fi 6 dual-band LAN and QoS traffic policies to preserve telemetry, map, and video reliability without internet access."

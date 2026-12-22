@@ -150,90 +150,96 @@
       </div>
     </section>
 
-    <!-- 7. TeamSection (Color-Coded Circular Team Wheel + Active Member Spotlight) -->
-    <section id="TeamSection" class="section" data-component="TeamSection">
-      <div class="container">
+    <!-- 7. TeamSection (Blended Side-Corner Semicircle Wheel + Open Profile) -->
+    <section id="TeamSection" class="section team-section-bleed" data-component="TeamSection">
+      <div class="container team-header-container">
         <div class="section-header section-header-split">
           <div>
             <span id="team-eyebrow" class="section-eyebrow">05 / LEADERSHIP &amp; ENGINEERING</span>
             <h2 class="section-title">MEET THE TEAM</h2>
           </div>
           <p class="team-header-hint">
-            Spin the wheel, scroll, or select any discipline segment to inspect each engineer.
+            Spin the edge wheel, scroll, or click any segment to inspect each engineer.
           </p>
         </div>
+      </div>
 
-        <div class="team-wheel-stage">
-          <div class="team-wheel-panel" role="region" aria-label="Interactive team member wheel">
-            <div
-              id="team-wheel-viewport"
-              class="team-wheel-viewport"
-              tabindex="0"
-              aria-label="Spinning circular team wheel. Drag around the wheel, scroll, click a slice, or use arrow keys."
-            >
-              <svg id="team-wheel-svg" class="team-wheel-svg" viewBox="0 0 460 460">
-                <defs>
-                  <radialGradient id="wheelBezelGrad" cx="38%" cy="32%" r="72%">
-                    <stop offset="0%" stop-color="#ffffff" />
-                    <stop offset="58%" stop-color="#eaedf2" />
-                    <stop offset="100%" stop-color="#cfd6df" />
-                  </radialGradient>
-                  <radialGradient id="wheelHubGrad" cx="35%" cy="30%" r="75%">
-                    <stop offset="0%" stop-color="#ffffff" />
-                    <stop offset="100%" stop-color="#eef1f5" />
-                  </radialGradient>
-                  <filter id="wheelDropShadow" x="-15%" y="-15%" width="130%" height="130%">
-                    <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0e1114" flood-opacity="0.11" />
-                  </filter>
-                  <filter id="hubDropShadow" x="-25%" y="-25%" width="150%" height="150%">
-                    <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#0e1114" flood-opacity="0.13" />
-                  </filter>
-                  <linearGradient id="sliceGradLeader" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#0e1114" />
-                    <stop offset="100%" stop-color="#2c3a48" />
-                  </linearGradient>
-                  <linearGradient id="sliceGradHardware" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#2f4d6b" />
-                    <stop offset="100%" stop-color="#4e78a0" />
-                  </linearGradient>
-                  <linearGradient id="sliceGradAutonomy" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#205962" />
-                    <stop offset="100%" stop-color="#3c8a96" />
-                  </linearGradient>
-                  <linearGradient id="sliceGradComms" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#3c4c73" />
-                    <stop offset="100%" stop-color="#6278a8" />
-                  </linearGradient>
-                </defs>
-              </svg>
+      <div class="team-semi-layout">
+        <!-- Left edge: Full-bleed semicircle wheel emerging from the side corner -->
+        <div class="team-semi-wheel-wrap" role="region" aria-label="Interactive team member semicircle wheel">
+          <div
+            id="team-wheel-viewport"
+            class="team-wheel-viewport"
+            tabindex="0"
+            aria-label="Spinning semicircle team wheel. Drag around the wheel, scroll, click a segment, or use arrow keys."
+          >
+            <svg id="team-wheel-svg" class="team-wheel-svg" viewBox="0 0 600 600">
+              <defs>
+                <radialGradient id="wheelBezelGrad" cx="62%" cy="50%" r="58%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72" />
+                  <stop offset="72%" stop-color="#e5eaf0" stop-opacity="0.58" />
+                  <stop offset="100%" stop-color="#cfd7e1" stop-opacity="0.4" />
+                </radialGradient>
+                <radialGradient id="wheelHubGrad" cx="60%" cy="50%" r="70%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96" />
+                  <stop offset="100%" stop-color="#e7ecf1" stop-opacity="0.9" />
+                </radialGradient>
+                <filter id="wheelDropShadow" x="-15%" y="-15%" width="130%" height="130%">
+                  <feDropShadow dx="10" dy="0" stdDeviation="18" flood-color="#0e1114" flood-opacity="0.08" />
+                </filter>
+                <linearGradient id="sliceGradLeader" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#0e1114" />
+                  <stop offset="100%" stop-color="#2a3745" />
+                </linearGradient>
+                <linearGradient id="sliceGradHardware" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#2e4b68" />
+                  <stop offset="100%" stop-color="#4e78a0" />
+                </linearGradient>
+                <linearGradient id="sliceGradAutonomy" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#1f5962" />
+                  <stop offset="100%" stop-color="#3c8a96" />
+                </linearGradient>
+                <linearGradient id="sliceGradComms" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#3c4c73" />
+                  <stop offset="100%" stop-color="#6278a8" />
+                </linearGradient>
+              </defs>
+            </svg>
 
-              <div id="MemberGrid" class="sr-only-member-list" data-component="MemberGrid" aria-hidden="true"></div>
-            </div>
-
-            <div class="wheel-legend" aria-label="Team discipline colors">
-              <span class="wheel-legend-item"><i style="background:#0e1114"></i>Lead</span>
-              <span class="wheel-legend-item"><i style="background:#3f5f80"></i>Hardware &amp; Flight</span>
-              <span class="wheel-legend-item"><i style="background:#2f747e"></i>Autonomy &amp; AI</span>
-              <span class="wheel-legend-item"><i style="background:#50638c"></i>Comms &amp; GCS</span>
-            </div>
-
-            <div class="team-wheel-controls">
-              <button id="team-prev-btn" class="wheel-step-btn" type="button" aria-label="Previous team member">
-                &#8634; Prev
-              </button>
-              <span id="team-dial-index" class="wheel-status-pill">01 / 10</span>
-              <button id="team-next-btn" class="wheel-step-btn" type="button" aria-label="Next team member">
-                Next &#8635;
-              </button>
-            </div>
+            <div id="MemberGrid" class="sr-only-member-list" data-component="MemberGrid" aria-hidden="true"></div>
           </div>
+        </div>
 
+        <!-- Right side: Photo on top, name / role / responsibilities below -->
+        <div class="team-semi-content">
           <div
             id="LeaderCard"
-            class="card team-spotlight-card"
+            class="team-spotlight-blend"
             data-component="LeaderCard"
             aria-live="polite"
           ></div>
+        </div>
+      </div>
+
+      <!-- Controls, discipline color legend & quick-jump roster -->
+      <div class="container team-footer-controls">
+        <div class="team-blend-bar">
+          <div class="team-blend-controls">
+            <button id="team-prev-btn" class="wheel-step-btn" type="button" aria-label="Previous team member">
+              &#8634; Prev
+            </button>
+            <span id="team-dial-index" class="wheel-status-pill">01 / 10</span>
+            <button id="team-next-btn" class="wheel-step-btn" type="button" aria-label="Next team member">
+              Next &#8635;
+            </button>
+          </div>
+
+          <div class="wheel-legend" aria-label="Team discipline colors">
+            <span class="wheel-legend-item"><i style="background:#0e1114"></i>Lead</span>
+            <span class="wheel-legend-item"><i style="background:#3f5f80"></i>Hardware &amp; Flight</span>
+            <span class="wheel-legend-item"><i style="background:#2f747e"></i>Autonomy &amp; AI</span>
+            <span class="wheel-legend-item"><i style="background:#50638c"></i>Comms &amp; GCS</span>
+          </div>
         </div>
 
         <div id="team-quick-nav" class="team-quick-nav" aria-label="Jump to team member"></div>
