@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CYPHX — Student Drone &amp; Air Mouse Team</title>
+  <title>CYPHX — Autonomous UAV &amp; Air Mouse Engineering</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -36,10 +36,10 @@
 
       <nav id="nav-links" class="nav-links" aria-label="Primary navigation">
         <a href="#AboutSection">About</a>
-        <a href="#DroneComponents">Drone</a>
+        <a href="#DroneComponents">Hardware</a>
         <a href="#AirMouseViewer">Air Mouse</a>
-        <a href="#ProgressLog">Progress</a>
-        <a href="#TeamSection">Team</a>
+        <a href="#ProgressLog">Roadmap</a>
+        <a href="#TeamSection" class="nav-cta">Meet the Team</a>
       </nav>
     </div>
   </header>
@@ -48,19 +48,24 @@
     <!-- 2. HeroSection -->
     <section id="HeroSection" class="hero-section" data-component="HeroSection">
       <div id="hero-bg-layer" class="hero-bg-layer" aria-hidden="true"></div>
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
       <div class="container hero-inner">
-        <span class="badge hero-badge">STUDENT HARDWARE TEAM · 11 MEMBERS</span>
-        <h1 class="hero-title">
-          WE BUILD THINGS THAT <span class="hero-accent">FLY</span>.
-        </h1>
-        <p id="hero-college" class="hero-college">[Your College Name]</p>
-        <p id="hero-tagline" class="hero-tagline">
-          11 engineering students building a custom drone and a handheld air mouse from scratch.
-        </p>
-        <div class="hero-actions">
-          <a href="#DroneComponents" class="btn btn-primary">Explore the Drone</a>
-          <a href="#AirMouseViewer" class="btn btn-outline">Inspect 3D Air Mouse</a>
+        <div class="hero-content">
+          <span id="hero-member-badge" class="badge hero-badge">AUTONOMOUS UAV &amp; HUMAN-INTERFACE ENGINEERING</span>
+          <h1 class="hero-title">
+            WE BUILD THINGS THAT <span class="hero-accent">FLY</span>.
+          </h1>
+          <p id="hero-college" class="hero-college">[Your College Name]</p>
+          <p id="hero-tagline" class="hero-tagline">
+            Ten engineers developing a custom GPS-denied autonomous quadcopter and a wireless gesture-controlled air mouse — designed, integrated, and validated in-house.
+          </p>
+          <div class="hero-actions">
+            <a href="#DroneComponents" class="btn btn-primary">Explore Hardware Stack</a>
+            <a href="#AirMouseViewer" class="btn btn-outline">Inspect 3D Air Mouse</a>
+          </div>
         </div>
+
+        <div id="hero-metrics" class="hero-metrics" aria-label="Platform highlights"></div>
       </div>
     </section>
 
@@ -68,31 +73,37 @@
     <section id="AboutSection" class="section" data-component="AboutSection">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">01 / WHO WE ARE</span>
+          <span class="section-eyebrow">01 / OVERVIEW</span>
           <h2 class="section-title">ABOUT CYPHX</h2>
         </div>
+
         <div class="about-grid">
           <article class="card about-card">
-            <h3 class="card-heading">THE TEAM</h3>
+            <h3 class="card-heading">ORGANIZATION</h3>
             <p id="about-who" class="body-copy"></p>
           </article>
           <article class="card about-card about-card-mission">
-            <h3 class="card-heading">OUR MISSION</h3>
+            <h3 class="card-heading">MISSION</h3>
             <p id="about-mission" class="body-copy"></p>
           </article>
         </div>
+
+        <div id="capabilities-grid" class="capabilities-grid" aria-label="Core capabilities"></div>
       </div>
     </section>
 
     <!-- 4. DroneComponents -->
-    <section id="DroneComponents" class="section" data-component="DroneComponents">
+    <section id="DroneComponents" class="section section-alt" data-component="DroneComponents">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">02 / HARDWARE STACK</span>
-          <h2 class="section-title">DRONE COMPONENTS</h2>
-          <p class="section-subtitle">
-            Every part that goes into our custom quadcopter, from the carbon chassis to the GPS lock.
-          </p>
+        <div class="section-header section-header-split">
+          <div>
+            <span class="section-eyebrow">02 / HARDWARE ARCHITECTURE</span>
+            <h2 class="section-title">DRONE COMPONENTS</h2>
+            <p class="section-subtitle">
+              Production bill of materials powering our custom PETG-CF platform, 360° LiDAR perception, and onboard Edge AI stack.
+            </p>
+          </div>
+          <div id="component-filters" class="filter-bar" role="tablist" aria-label="Filter components by subsystem"></div>
         </div>
         <div id="drone-components-grid" class="drone-grid"></div>
       </div>
@@ -102,7 +113,7 @@
     <section id="AirMouseViewer" class="section" data-component="AirMouseViewer">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">03 / INTERACTIVE 3D MODEL</span>
+          <span class="section-eyebrow">03 / HUMAN INTERFACE</span>
           <h2 class="section-title">THE AIR MOUSE</h2>
         </div>
         <div class="airmouse-layout">
@@ -110,25 +121,25 @@
             <div id="airmouse-canvas-wrap" class="airmouse-canvas-wrap">
               <canvas id="airmouse-canvas" aria-label="Interactive 3D Air Mouse model"></canvas>
             </div>
-            <div class="airmouse-hint">Drag with mouse or touch to rotate · Auto-spinning</div>
+            <div class="airmouse-hint">Drag with mouse or touch to inspect &middot; 360° studio preview</div>
           </div>
 
           <div class="card airmouse-info-card">
-            <span class="badge">CUSTOM PERIPHERAL</span>
-            <h3 id="airmouse-title" class="card-heading airmouse-heading">How the Air Mouse Works</h3>
+            <span class="badge">WIRELESS PERIPHERAL</span>
+            <h3 id="airmouse-title" class="card-heading airmouse-heading">Precision Wireless Air Mouse</h3>
             <p id="airmouse-description" class="body-copy"></p>
-            <ul id="airmouse-specs" class="airmouse-specs"></ul>
+            <div id="airmouse-specs" class="airmouse-specs-grid"></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 6. ProgressLog -->
-    <section id="ProgressLog" class="section" data-component="ProgressLog">
+    <section id="ProgressLog" class="section section-alt" data-component="ProgressLog">
       <div class="container">
-        <div class="section-header progress-header">
+        <div class="section-header section-header-split">
           <div>
-            <span class="section-eyebrow">04 / BUILD NOTES</span>
+            <span class="section-eyebrow">04 / DEVELOPMENT ROADMAP</span>
             <h2 class="section-title">PROGRESS LOG</h2>
           </div>
           <div id="progress-summary" class="progress-summary" aria-label="Build progress summary"></div>
@@ -139,41 +150,115 @@
       </div>
     </section>
 
-    <!-- 7. TeamSection -->
+    <!-- 7. TeamSection (Color-Coded Circular Team Wheel + Active Member Spotlight) -->
     <section id="TeamSection" class="section" data-component="TeamSection">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">05 / THE 11 BUILDERS</span>
-          <h2 class="section-title">MEET THE TEAM</h2>
+        <div class="section-header section-header-split">
+          <div>
+            <span id="team-eyebrow" class="section-eyebrow">05 / LEADERSHIP &amp; ENGINEERING</span>
+            <h2 class="section-title">MEET THE TEAM</h2>
+          </div>
+          <p class="team-header-hint">
+            Spin the wheel, scroll, or select any discipline segment to inspect each engineer.
+          </p>
         </div>
 
-        <!-- LeaderCard -->
-        <div id="LeaderCard" class="card leader-card" data-component="LeaderCard"></div>
+        <div class="team-wheel-stage">
+          <div class="team-wheel-panel" role="region" aria-label="Interactive team member wheel">
+            <div
+              id="team-wheel-viewport"
+              class="team-wheel-viewport"
+              tabindex="0"
+              aria-label="Spinning circular team wheel. Drag around the wheel, scroll, click a slice, or use arrow keys."
+            >
+              <svg id="team-wheel-svg" class="team-wheel-svg" viewBox="0 0 460 460">
+                <defs>
+                  <radialGradient id="wheelBezelGrad" cx="38%" cy="32%" r="72%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="58%" stop-color="#eaedf2" />
+                    <stop offset="100%" stop-color="#cfd6df" />
+                  </radialGradient>
+                  <radialGradient id="wheelHubGrad" cx="35%" cy="30%" r="75%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#eef1f5" />
+                  </radialGradient>
+                  <filter id="wheelDropShadow" x="-15%" y="-15%" width="130%" height="130%">
+                    <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0e1114" flood-opacity="0.11" />
+                  </filter>
+                  <filter id="hubDropShadow" x="-25%" y="-25%" width="150%" height="150%">
+                    <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#0e1114" flood-opacity="0.13" />
+                  </filter>
+                  <linearGradient id="sliceGradLeader" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#0e1114" />
+                    <stop offset="100%" stop-color="#2c3a48" />
+                  </linearGradient>
+                  <linearGradient id="sliceGradHardware" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#2f4d6b" />
+                    <stop offset="100%" stop-color="#4e78a0" />
+                  </linearGradient>
+                  <linearGradient id="sliceGradAutonomy" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#205962" />
+                    <stop offset="100%" stop-color="#3c8a96" />
+                  </linearGradient>
+                  <linearGradient id="sliceGradComms" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#3c4c73" />
+                    <stop offset="100%" stop-color="#6278a8" />
+                  </linearGradient>
+                </defs>
+              </svg>
 
-        <!-- MemberGrid (10 MemberCards) -->
-        <div id="MemberGrid" class="member-grid" data-component="MemberGrid"></div>
+              <div id="MemberGrid" class="sr-only-member-list" data-component="MemberGrid" aria-hidden="true"></div>
+            </div>
+
+            <div class="wheel-legend" aria-label="Team discipline colors">
+              <span class="wheel-legend-item"><i style="background:#0e1114"></i>Lead</span>
+              <span class="wheel-legend-item"><i style="background:#3f5f80"></i>Hardware &amp; Flight</span>
+              <span class="wheel-legend-item"><i style="background:#2f747e"></i>Autonomy &amp; AI</span>
+              <span class="wheel-legend-item"><i style="background:#50638c"></i>Comms &amp; GCS</span>
+            </div>
+
+            <div class="team-wheel-controls">
+              <button id="team-prev-btn" class="wheel-step-btn" type="button" aria-label="Previous team member">
+                &#8634; Prev
+              </button>
+              <span id="team-dial-index" class="wheel-status-pill">01 / 10</span>
+              <button id="team-next-btn" class="wheel-step-btn" type="button" aria-label="Next team member">
+                Next &#8635;
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="LeaderCard"
+            class="card team-spotlight-card"
+            data-component="LeaderCard"
+            aria-live="polite"
+          ></div>
+        </div>
+
+        <div id="team-quick-nav" class="team-quick-nav" aria-label="Jump to team member"></div>
       </div>
     </section>
 
-    <!-- Extra space: Team in Action / Work Photos -->
+    <!-- 8. WorkPhotosSection -->
     <section id="WorkPhotosSection" class="section work-photos-section" data-component="WorkPhotosSection">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">06 / BEHIND THE SCENES</span>
+          <span class="section-eyebrow">06 / OPERATIONS &amp; LAB</span>
           <h2 class="section-title">TEAM IN ACTION</h2>
           <p class="section-subtitle">
-            Photos of the crew soldering, 3D-printing, debugging firmware, and running flight tests.
+            Assembly, calibration, additive fabrication, and field-testing documentation from across the build cycle.
           </p>
         </div>
         <div id="work-photos-grid" class="work-photos-grid"></div>
       </div>
     </section>
 
-    <!-- 8. GroupPhotoSection -->
+    <!-- 9. GroupPhotoSection -->
     <section id="GroupPhotoSection" class="section group-photo-section" data-component="GroupPhotoSection">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">07 / LAB CREW</span>
+          <span class="section-eyebrow">07 / COMPLETE CREW</span>
           <h2 class="section-title">WHOLE TEAM</h2>
         </div>
         <div id="group-photo-card" class="card group-photo-card"></div>
@@ -181,14 +266,48 @@
     </section>
   </main>
 
-  <!-- 9. Footer -->
+  <!-- 10. Footer -->
   <footer id="Footer" class="footer" data-component="Footer">
-    <div class="container footer-inner">
-      <div class="footer-left">
-        <span class="footer-brand">CYPHX</span>
-        <span id="footer-note" class="footer-note"></span>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-col-brand">
+          <div class="footer-brand-row">
+            <span class="nav-logo-mark" aria-hidden="true"></span>
+            <span class="footer-brand">CYPHX</span>
+          </div>
+          <p id="footer-tagline" class="footer-tagline"></p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Platform</h3>
+          <ul class="footer-links">
+            <li><a href="#AboutSection">Overview &amp; Mission</a></li>
+            <li><a href="#DroneComponents">Hardware Stack</a></li>
+            <li><a href="#AirMouseViewer">3D Air Mouse</a></li>
+            <li><a href="#ProgressLog">Roadmap</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Organization</h3>
+          <ul class="footer-links">
+            <li><a href="#TeamSection">Engineering Team</a></li>
+            <li><a href="#WorkPhotosSection">Operations &amp; Lab</a></li>
+            <li><a href="#GroupPhotoSection">Team Photo</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Contact</h3>
+          <ul class="footer-links footer-meta">
+            <li id="footer-location">[Your College Name]</li>
+            <li id="footer-email">contact@cyphx.example</li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-right">
+
+      <div class="footer-bottom">
+        <span id="footer-note" class="footer-note"></span>
         <a href="#HeroSection" class="footer-top-link">Back to top &uarr;</a>
       </div>
     </div>
